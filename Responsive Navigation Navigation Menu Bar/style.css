@@ -1,0 +1,332 @@
+/* ===== Google Font Import - Poppins ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.4s ease;;
+}
+
+
+/* ===== Colours ===== */
+:root{
+    --body-color: #E4E9F7;
+    --nav-color: #4070F4;
+    --side-nav: #010718;
+    --text-color: #FFF;
+    --search-bar: #F2F2F2;
+    --search-text: #010718;
+}
+
+body{
+    height: 100vh;
+    background-color: var(--body-color);
+}
+
+body.dark{
+    --body-color: #18191A;
+    --nav-color: #242526;
+    --side-nav: #242526;
+    --text-color: #CCC;
+    --search-bar: #242526;
+}
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 70px;
+    width: 100%;
+    background-color: var(--nav-color);
+    z-index: 100;
+}
+
+body.dark nav{
+    border: 1px solid #393838;
+
+}
+
+nav .nav-bar{
+    position: relative;
+    height: 100%;
+    max-width: 1000px;
+    width: 100%;
+    background-color: var(--nav-color);
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .nav-bar .sidebarOpen{
+    color: var(--text-color);
+    font-size: 25px;
+    padding: 5px;
+    cursor: pointer;
+    display: none;
+}
+
+nav .nav-bar .logo a{
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.menu .logo-toggle{
+    display: none;
+}
+
+.nav-bar .nav-links{
+    display: flex;
+    align-items: center;
+}
+
+.nav-bar .nav-links li{
+    margin: 0 5px;
+    list-style: none;
+}
+
+.nav-links li a{
+    position: relative;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 10px;
+}
+
+.nav-links li a::before{
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-links li:hover a::before{
+    opacity: 1;
+}
+
+.nav-bar .darkLight-searchBox{
+    display: flex;
+    align-items: center;
+}
+
+.darkLight-searchBox .dark-light,
+.darkLight-searchBox .searchToggle{
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+}
+
+.dark-light i,
+.searchToggle i{
+    position: absolute;
+    color: var(--text-color);
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dark-light i.sun{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dark-light.active i.sun{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dark-light.active i.moon{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.searchToggle i.cancel{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.searchToggle.active i.cancel{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.searchToggle.active i.search{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.searchBox{
+    position: relative;
+}
+
+.searchBox .search-field{
+    position: absolute;
+    bottom: -85px;
+    right: 5px;
+    height: 50px;
+    width: 300px;
+    display: flex;
+    align-items: center;
+    background-color: var(--nav-color);
+    padding: 3px;
+    border-radius: 6px;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.searchToggle.active ~ .search-field{
+    bottom: -74px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search-field::before{
+    content: '';
+    position: absolute;
+    right: 14px;
+    top: -4px;
+    height: 12px;
+    width: 12px;
+    background-color: var(--nav-color);
+    transform: rotate(-45deg);
+    z-index: -1;
+}
+
+.search-field input{
+    height: 100%;
+    width: 100%;
+    padding: 0 45px 0 15px;
+    outline: none;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--search-text);
+    background-color: var(--search-bar);
+}
+
+body.dark .search-field input{
+    color: var(--text-color);
+}
+
+.search-field i{
+    position: absolute;
+    color: var(--nav-color);
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+body.dark .search-field i{
+    color: var(--text-color);
+}
+
+@media (max-width: 790px) {
+    nav .nav-bar .sidebarOpen{
+        display: block;
+    }
+
+    .menu{
+        position: fixed;
+        height: 100%;
+        width: 320px;
+        left: -100%;
+        top: 0;
+        padding: 20px;
+        background-color: var(--side-nav);
+        z-index: 100;
+        transition: all 0.4s ease;
+    }
+
+    nav.active .menu{
+        left: -0%;
+    }
+
+    nav.active .nav-bar .navLogo a{
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .menu .logo-toggle{
+        display: block;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo-toggle .siderbarClose{
+        color: var(--text-color);
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .nav-bar .nav-links{
+        flex-direction: column;
+        padding-top: 30px;
+    }
+
+    .nav-links li a{
+        display: block;
+        margin-top: 20px;
+    }
+}
+
+*{box-sizing:border-box}
+:root{--ink:#243447;--muted:#8492a6;--accent:#2f3b46}
+body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;color:var(--ink)}
+.container{max-width:1180px;margin:0 auto;padding:48px 18px}
+.title{text-align:center;font-size:1.9rem;color:var(--ink);margin:0}
+.subtitle{text-align:center;color:var(--muted);margin-top:8px;margin-bottom:28px}
+.categories-grid{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:36px;padding:0;margin:28px 0;align-items:start}
+.cat-card{background:transparent;padding:8px 6px;text-align:center;position:relative;cursor:pointer;transition:transform .32s cubic-bezier(.2,.9,.2,1),filter .2s ease}
+.cat-card::after{content:"";display:block;height:12px}
+.cat-card .blob{position:absolute;left:50%;top:6px;transform:translateX(-50%) scale(1);width:170px;height:170px;border-radius:42% 58% 45% 55%;filter:drop-shadow(0 18px 40px rgba(16,24,40,0.06));z-index:0;transition:transform .45s ease}
+.cat-card img{width:98px;height:98px;object-fit:cover;border-radius:14px;position:relative;z-index:2;margin-top:36px;transition:transform .35s ease}
+.cat-card .label{margin-top:14px;color:var(--ink);font-weight:600}
+/* Move Projector label down (data-index=10) */
+.cat-card[data-index="10"] .label{
+	margin-top:28px;
+}
+.cat-card:hover{transform:translateY(-10px)}
+.cat-card:hover .blob{transform:translateX(-50%) scale(1.06) rotate(-6deg)}
+.cat-card:hover img{transform:translateY(-6px) scale(1.03)}
+.blob.b1{background:linear-gradient(135deg,#e8effa,#dfe9ff)}
+.blob.b2{background:linear-gradient(135deg,#ffe6e6,#fff2f2)}
+.blob.b3{background:linear-gradient(135deg,#e9f7f0,#dff8f1)}
+.blob.b4{background:linear-gradient(135deg,#fff1e6,#fff8f1)}
+.blob.b5{background:linear-gradient(135deg,#eef0ff,#f6f7ff)}
+.blob.b6{background:linear-gradient(135deg,#fff6f0,#fffaf5)}
+.view-all-wrap{text-align:center;margin-top:26px}
+.view-all{display:inline-block;background:var(--accent);color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:700}
+.whatsapp-fab{position:fixed;left:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(37,211,102,0.16);z-index:60}
+.whatsapp-fab svg{width:26px;height:26px}
+
+/* reveal animation */
+.cat-card{opacity:0;transform-origin:center center}
+.cat-card.show{opacity:1}
+
+@media(max-width:1100px){.categories-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.categories-grid{grid-template-columns:repeat(2,1fr);gap:22px}.cat-card .blob{width:130px;height:130px;top:8px}.cat-card img{width:82px;height:82px;margin-top:26px;border-radius:12px}}
+@media(max-width:760px){
+	.cat-card[data-index="10"] .label{margin-top:34px}
+}
+@media(max-width:420px){.categories-grid{grid-template-columns:repeat(1,1fr);gap:18px}.container{padding:22px 12px}}

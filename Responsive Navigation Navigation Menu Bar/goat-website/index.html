@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Goat — A Friendly Goat Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="promo">GET EXTRA 5% OFF — Use code: GOATHEAD</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Goat</h1>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item dropdown">
+            <button class="drop-btn" aria-expanded="false">Categories ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="#">True Wireless Earbuds</a></li>
+              <li><a href="#">Neckbands</a></li>
+              <li><a href="#">Smart Watches</a></li>
+              <li><a href="#">Speakers</a></li>
+            </ul>
+          </li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#facts">Facts</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input class="search-input" placeholder="Search" aria-label="Search">
+        </div>
+        <button class="icon-btn" aria-label="Cart">🛒</button>
+        <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-rotator">
+      <div class="hero-slide" style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)), url('../Website/banner.jpg')">
+        <div class="container">
+          <div class="hero-content">
+            <h2>Meet the Goat — Nature's Acrobat</h2>
+            <p class="lead">Curious, clever, and full of character — goats are playful climbers and loyal companions.</p>
+            <a class="btn" href="#gallery">See gallery</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)), url('../Website/IMG_20250428_160755.jpg')">
+        <div class="container">
+          <div class="hero-content">
+            <h2>Goat Facts & Stories</h2>
+            <p class="lead">Discover breeds, care tips, and surprising facts about goats.</p>
+            <a class="btn" href="#facts">Learn facts</a>
+          </div>
+        </div>
+      </div>
+      <button class="hero-prev" aria-label="Previous">‹</button>
+      <button class="hero-next" aria-label="Next">›</button>
+      <div class="hero-dots" aria-hidden="false"></div>
+    </section>
+
+    <section id="about" class="about container">
+      <h3>About Goats</h3>
+      <p>Goats have been domesticated for thousands of years. They provide milk, meat, fiber, and companionship. They are smart, social, and great climbers.</p>
+    </section>
+
+    <section id="gallery" class="gallery container">
+      <h3>Gallery</h3>
+      <div class="cards">
+        <article class="card">
+          <img src="../Website/images.jpg" alt="Goat 1">
+          <div class="card-body">
+            <h4>Mountain Goat</h4>
+            <p class="meta">Sure-footed climber</p>
+            <div class="card-row">
+              <span class="price">₹1,299</span>
+              <button class="small-btn">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="../Website/images (1).jpg" alt="Goat 2">
+          <div class="card-body">
+            <h4>Kids Playset</h4>
+            <p class="meta">Playful & curious</p>
+            <div class="card-row">
+              <span class="price">₹899</span>
+              <button class="small-btn">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="../Website/images (2).jpg" alt="Goat 3">
+          <div class="card-body">
+            <h4>Friendly Doe</h4>
+            <p class="meta">Gentle companion</p>
+            <div class="card-row">
+              <span class="price">₹999</span>
+              <button class="small-btn">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="facts" class="facts container">
+      <h3>Fun Facts</h3>
+      <ul>
+        <li>Goats have rectangular pupils.</li>
+        <li>They can climb steep cliffs and trees.</li>
+        <li>There are over 300 breeds worldwide.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h3>Contact</h3>
+      <p>If you'd like to learn about goats or adopt one, reach out!</p>
+      <form id="contact-form">
+        <label>
+          Name
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message"></textarea>
+        </label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Goat. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
